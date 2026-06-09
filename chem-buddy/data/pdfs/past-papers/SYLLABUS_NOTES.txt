@@ -1,0 +1,35 @@
+Cambridge IGCSE Chemistry (0620) — syllabus alignment notes
+============================================================
+
+IGCSE Buddy downloads official past papers for personal revision.
+Past papers are NOT an official Cambridge product when used inside this app.
+
+SYLLABUS VERSIONS
+-----------------
+• 2023–2025 syllabus (exams 2023, 2024, 2025)
+  PDF: cambridge-0620-chemistry-syllabus-2023-2025 (595428)
+  Past papers from 2023–2025 align closely with this specification.
+
+• 2026–2028 syllabus (exams from 2026 onwards)
+  PDF: cambridge-0620-chemistry-syllabus-2026-2028 (697205)
+  Some topic emphasis and wording changed — check the syllabus "Changes"
+  section before treating 2025 papers as perfect predictors for 2026 mocks.
+
+Papers in this folder (2021–2025)
+---------------------------------
+• 2021–2022: pre-2023 syllabus — mostly compatible; a few topics differ.
+• 2023–2025: 2023–2025 syllabus — best match for current 0620 exams.
+• Oct/Nov series: same syllabus year label as the calendar year of the exam.
+• March series (India): included when Cambridge hosts them; not every year.
+
+HOW TO USE
+----------
+• Exam-style practice: use question papers, then mark schemes.
+• RAG / chat: the app tags these as doc_type=past_paper with year + session.
+• If a question seems "off syllabus", check which syllabus year you are sitting.
+
+DISCLAIMER
+----------
+Copyright © Cambridge University Press & Assessment. Papers are reproduced
+for personal study under Cambridge's free past-paper access. Do not
+redistribute PDFs publicly.

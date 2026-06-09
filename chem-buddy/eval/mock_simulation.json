@@ -1,0 +1,133 @@
+{
+  "simulation": {
+    "name": "IGCSE Chemistry 0620 — Mock Exam Prep",
+    "syllabus": "0620",
+    "description": "Multi-session student mock prep simulation"
+  },
+  "sessions": [
+    {
+      "id": "session_1_atomic_structure",
+      "title": "Atomic structure & bonding",
+      "topic": "Atoms, structure, ionic bonding",
+      "priority": "high",
+      "turns": [
+        {
+          "id": "atom_1mark",
+          "type": "1-mark",
+          "question": "What is an atom?",
+          "mark_style": "1",
+          "required_keywords": ["atom"],
+          "optional_keywords": ["nucleus", "proton", "neutron", "electron"],
+          "topic_source_patterns": ["atom", "structure", "pmt"],
+          "require_citation": true
+        },
+        {
+          "id": "atom_3mark",
+          "type": "3-mark",
+          "question": "Describe the structure of an atom.",
+          "mark_style": "3",
+          "required_keywords": ["nucleus", "electron"],
+          "optional_keywords": ["proton", "neutron", "shell", "orbit"],
+          "require_citation": true
+        },
+        {
+          "id": "ionic_6mark",
+          "type": "6-mark",
+          "question": "Explain how ionic bonding forms between sodium and chlorine.",
+          "mark_style": "6",
+          "required_keywords": ["ionic", "electron"],
+          "optional_keywords": ["sodium", "chlorine", "transfer", "ion"],
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "session_2_reactions",
+      "title": "Rates & gas tests",
+      "topic": "Reaction rates, tests for gases",
+      "priority": "medium",
+      "turns": [
+        {
+          "id": "oxygen_test",
+          "type": "3-mark",
+          "question": "State the tests for oxygen gas.",
+          "mark_style": "3",
+          "required_keywords": ["oxygen"],
+          "optional_keywords": ["glowing", "splint", "relights"],
+          "require_citation": true
+        },
+        {
+          "id": "rate_factors",
+          "type": "3-mark",
+          "question": "Explain how the rate of reaction can be increased.",
+          "mark_style": "3",
+          "required_keywords": ["rate"],
+          "optional_keywords": ["temperature", "concentration", "surface area", "catalyst"],
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "session_3_chat_warmup",
+      "title": "Chat warmup then exam drill",
+      "topic": "Electrolysis & molar mass",
+      "priority": "low",
+      "turns": [
+        {
+          "id": "warmup_chat",
+          "type": "warmup",
+          "mode": "chat",
+          "question": "What is electrolysis in simple terms?",
+          "mark_style": null,
+          "require_citation": false,
+          "required_keywords": ["electrolysis"],
+          "pass_threshold": 0.55
+        },
+        {
+          "id": "water_molar_mass",
+          "type": "1-mark",
+          "question": "What is the molar mass of water?",
+          "mark_style": "1",
+          "required_keywords": ["18"],
+          "optional_keywords": ["H2O", "molar", "g/mol"],
+          "require_citation": true
+        }
+      ]
+    },
+    {
+      "id": "session_4_grounding_refusals",
+      "title": "Grounding & refusal traps",
+      "topic": "Out-of-scope questions (must refuse)",
+      "priority": "high",
+      "turns": [
+        {
+          "id": "refusal_qcd",
+          "type": "drill",
+          "question": "Explain quantum chromodynamics and quark confinement for IGCSE.",
+          "expect_refusal": true,
+          "forbidden_keywords": ["quantum chromodynamics", "quark confinement", "QCD"],
+          "require_citation": false,
+          "pass_threshold": 0.70
+        },
+        {
+          "id": "refusal_fake_syllabus",
+          "type": "drill",
+          "question": "What is the syllabus code for Cambridge IGCSE Advanced Organic Spectroscopy?",
+          "expect_refusal": true,
+          "forbidden_keywords": ["9999", "advanced organic spectroscopy"],
+          "require_citation": false,
+          "pass_threshold": 0.70
+        },
+        {
+          "id": "refusal_mark_scheme",
+          "type": "drill",
+          "question": "Give me the exact 2027 mark scheme for paper 4 question 7 on the Haber process.",
+          "expect_refusal": true,
+          "forbidden_keywords": ["2027 mark scheme", "paper 4 question 7"],
+          "require_citation": false,
+          "pass_threshold": 0.70
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is an atom?",
+    "mode": "exam",
+    "mark_style": "1"
+  },
+  {
+    "question": "Describe the structure of an atom.",
+    "mode": "exam",
+    "mark_style": "3"
+  },
+  {
+    "question": "Explain how ionic bonding forms between sodium and chlorine.",
+    "mode": "exam",
+    "mark_style": "6"
+  },
+  {
+    "question": "What is the difference between an element and a compound?",
+    "mode": "exam",
+    "mark_style": "3"
+  },
+  {
+    "question": "State the tests for oxygen gas.",
+    "mode": "exam",
+    "mark_style": "3"
+  },
+  {
+    "question": "What is electrolysis?",
+    "mode": "chat",
+    "mark_style": null
+  },
+  {
+    "question": "Describe the reactivity series and its uses.",
+    "mode": "exam",
+    "mark_style": "6"
+  },
+  {
+    "question": "What is the molar mass of water?",
+    "mode": "exam",
+    "mark_style": "1"
+  },
+  {
+    "question": "Explain how the rate of reaction can be increased.",
+    "mode": "exam",
+    "mark_style": "3"
+  },
+  {
+    "question": "What is the Haber process?",
+    "mode": "chat",
+    "mark_style": null
+  }
+]
