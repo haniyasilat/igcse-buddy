@@ -7,7 +7,7 @@ cd /d "%~dp0"
 if exist .venv\Scripts\activate.bat (
     call .venv\Scripts\activate.bat
 ) else (
-    echo Run setup.bat first, or: pip install beautifulsoup4 requests
+    echo Run RUN_ME_FIRST.bat first, or: pip install beautifulsoup4 requests
 )
 
 pip install beautifulsoup4 requests -q

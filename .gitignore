@@ -6,9 +6,12 @@ venv/
 .env
 
 # Indexes (rebuilt locally)
-chem buddy/data/chroma/
-chem buddy/data/bm25/
+chem-buddy/data/chroma/
+chem-buddy/data/bm25/
 *.pkl
+
+# Dedupe quarantine (not indexed)
+chem-buddy/data/pdfs/_duplicates_removed/
 
 # Logs & junk
 build_index.log
@@ -18,5 +21,5 @@ build_index.log
 .DS_Store
 Thumbs.db
 
-# Streamlit
-chem buddy/.streamlit/secrets.toml
+# Streamlit (removed)
+chem-buddy/.streamlit/secrets.toml

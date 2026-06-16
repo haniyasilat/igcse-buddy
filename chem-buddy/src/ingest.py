@@ -16,7 +16,7 @@ from langchain_community.vectorstores import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from src.chroma_utils import release_chroma, safe_rmtree
+from src.topics import _topic_from_filename
 from src.config import (
     BM25_CACHE,
     CHROMA_DIR,
@@ -24,6 +24,8 @@ from src.config import (
     CHUNK_SIZE,
     EMBEDDING_MODEL,
     PDF_DIR,
+    PREVIOUS_SYLLABUS_FILENAME,
+    PREVIOUS_SYLLABUS_URL,
     SYLLABUS_FILENAME,
     SYLLABUS_URL,
 )
@@ -35,17 +37,28 @@ def ensure_dirs() -> None:
     BM25_CACHE.parent.mkdir(parents=True, exist_ok=True)
 
 
-def download_official_syllabus(force: bool = False) -> Path:
-    """Download the official CAIE 0620 syllabus (free, from Cambridge)."""
+def _download_syllabus_pdf(url: str, filename: str, *, force: bool = False) -> Path:
     ensure_dirs()
-    dest = PDF_DIR / SYLLABUS_FILENAME
+    dest = PDF_DIR / filename
     if dest.exists() and not force:
         return dest
     print(f"Downloading official syllabus → {dest.name}")
-    resp = requests.get(SYLLABUS_URL, timeout=60)
+    resp = requests.get(url, timeout=60)
     resp.raise_for_status()
     dest.write_bytes(resp.content)
     return dest
+
+
+def download_official_syllabus(force: bool = False) -> Path:
+    """Download current + previous official CAIE 0620 syllabi (Cambridge, free)."""
+    _download_syllabus_pdf(SYLLABUS_URL, SYLLABUS_FILENAME, force=force)
+    try:
+        _download_syllabus_pdf(
+            PREVIOUS_SYLLABUS_URL, PREVIOUS_SYLLABUS_FILENAME, force=force
+        )
+    except Exception as exc:
+        print(f"  WARN: could not download {PREVIOUS_SYLLABUS_FILENAME}: {exc}")
+    return PDF_DIR / SYLLABUS_FILENAME
 
 
 def list_pdf_files() -> list[Path]:
@@ -77,20 +90,43 @@ def document_metadata(pdf_path: Path) -> dict:
 
     if "past-papers" in parts:
         meta["doc_type"] = "past_paper"
-        meta["publisher"] = "cambridge"
+        meta["publisher"] = "pmt" if "pmt" in parts else "cambridge"
         idx = parts.index("past-papers")
-        if idx + 1 < len(parts):
-            meta["year"] = parts[idx + 1]
-        if idx + 2 < len(parts):
-            meta["session"] = parts[idx + 2]
-        paper = _infer_paper_from_filename(pdf_path.name)
+        if meta["publisher"] == "cambridge":
+            if idx + 1 < len(parts) and parts[idx + 1] != "pmt":
+                meta["year"] = parts[idx + 1]
+            if idx + 2 < len(parts):
+                meta["session"] = parts[idx + 2]
+        else:
+            paper_dir = next((p for p in parts if p.startswith("paper-")), "")
+            if paper_dir:
+                meta["paper"] = paper_dir.replace("paper-", "")
+        paper = _infer_paper_from_filename(pdf_path.name) or meta.get("paper")
         if paper:
-            meta["paper"] = paper
+            meta["paper"] = str(paper)
+        year_m = re.search(r"(20\d{2})", pdf_path.name)
+        if year_m:
+            meta["year"] = year_m.group(1)
         low = pdf_path.name.lower()
-        if "mark-scheme" in low or "mark_scheme" in low:
+        if "/ms/" in source or low.endswith(" ms.pdf") or " mcq ms" in low:
             meta["paper_part"] = "mark_scheme"
         elif "insert" in low:
             meta["paper_part"] = "insert"
+        elif " qp.pdf" in low or "/qp/" in source:
+            meta["paper_part"] = "question_paper"
+        elif " mcq " in low or "mcq" in low:
+            meta["paper_part"] = "mcq"
+        else:
+            meta["paper_part"] = "question_paper"
+    elif "topical" in parts:
+        meta["publisher"] = "pmt"
+        meta["doc_type"] = "topical_questions"
+        topic_idx = parts.index("topical")
+        if topic_idx + 1 < len(parts):
+            meta["topic"] = parts[topic_idx + 1]
+        low = pdf_path.name.lower()
+        if " ms.pdf" in low or low.endswith(" ms.pdf") or " mcq ms" in low:
+            meta["paper_part"] = "mark_scheme"
         else:
             meta["paper_part"] = "question_paper"
     elif "pmt" in parts:
@@ -132,7 +168,17 @@ def load_documents():
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_SIZE,
         chunk_overlap=CHUNK_OVERLAP,
-        separators=["\n\n", "\n", ". ", " ", ""],
+        separators=[
+            "\n\n",
+            "\n(?=\\d+\\. )",
+            "\n(?=\\(\\d+\\s*marks?\\))",
+            "\n(?=Mark scheme)",
+            "\n",
+            ". ",
+            " ",
+            "",
+        ],
+        is_separator_regex=True,
     )
     chunks = splitter.split_documents(documents=docs)
     chunks = [c for c in chunks if c.page_content and c.page_content.strip()]
@@ -160,6 +206,11 @@ def load_documents():
             "pmt" if "pmt" in str(src_key).lower() else "user",
         )
         doc.metadata["doc_type"] = extra.get("doc_type", "notes")
+        topic_name = _topic_from_filename(source)
+        if topic_name:
+            doc.metadata["topic"] = topic_name
+        elif extra.get("topic"):
+            doc.metadata["topic"] = extra["topic"]
         for key in ("year", "session", "paper", "paper_part"):
             if key in extra:
                 doc.metadata[key] = extra[key]
@@ -167,8 +218,24 @@ def load_documents():
     return chunks
 
 
+_embeddings: HuggingFaceEmbeddings | None = None
+_vectorstore: Chroma | None = None
+
+
 def get_embeddings() -> HuggingFaceEmbeddings:
-    return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
+    global _embeddings
+    if _embeddings is None:
+        _embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
+    return _embeddings
+
+
+def clear_runtime_cache() -> None:
+    """Drop cached models/index (e.g. after rebuild)."""
+    global _embeddings, _vectorstore
+    if _vectorstore is not None:
+        release_chroma(_vectorstore)
+    _embeddings = None
+    _vectorstore = None
 
 
 def build_index(reset: bool = False) -> tuple[None, list]:
@@ -211,20 +278,23 @@ def build_index(reset: bool = False) -> tuple[None, list]:
 
 
 def load_vectorstore() -> Chroma:
+    global _vectorstore
     if not CHROMA_DIR.exists() or not any(CHROMA_DIR.iterdir()):
         raise FileNotFoundError(
             "No index found. Close the app, double-click BUILD_INDEX.bat, "
-            "wait for SUCCESS, then run FIX_AND_START.bat again."
+            "wait for SUCCESS, then run START_WEB.bat again."
         )
-    return Chroma(
-        persist_directory=str(CHROMA_DIR),
-        embedding_function=get_embeddings(),
-    )
+    if _vectorstore is None:
+        _vectorstore = Chroma(
+            persist_directory=str(CHROMA_DIR),
+            embedding_function=get_embeddings(),
+        )
+    return _vectorstore
 
 
 def load_bm25_documents() -> list:
     if not BM25_CACHE.exists():
         raise FileNotFoundError(
-            "No search index. Close app, run BUILD_INDEX.bat, then FIX_AND_START.bat."
+            "No search index. Close app, run BUILD_INDEX.bat, then START_WEB.bat."
         )
     return pickle.loads(BM25_CACHE.read_bytes())

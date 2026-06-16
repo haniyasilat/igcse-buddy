@@ -11,7 +11,7 @@ echo ============================================
 echo   BUILD INDEX
 echo ============================================
 echo.
-echo 1. CLOSE the website first (Ctrl+C in FIX_AND_START window)
+echo 1. CLOSE the website first (Ctrl+C in START_WEB window)
 echo 2. "skip" for PDFs = GOOD (already downloaded)
 echo 3. Optional first: DEDUPE_PDFS.bat then DOWNLOAD_PAST_PAPERS.bat
 echo 4. Step 2 takes 5-20 minutes - DO NOT CLOSE this window
@@ -20,8 +20,10 @@ echo Press any key when website is CLOSED...
 pause >nul
 
 echo.
-echo Stopping any running IGCSE Buddy / Streamlit...
-taskkill /F /IM streamlit.exe >nul 2>&1
+echo Stopping any running IGCSE Buddy on port 8080...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr /R /C:":8080 .*LISTENING"') do (
+    taskkill /PID %%a /F >nul 2>&1
+)
 timeout /t 2 /nobreak >nul
 
 if not exist .venv\Scripts\python.exe (
@@ -80,7 +82,7 @@ if errorlevel 1 goto END
 
 echo.
 echo ============================================
-echo   SUCCESS! Now double-click FIX_AND_START.bat
+echo   SUCCESS! Now double-click START_WEB.bat
 echo ============================================
 
 :END

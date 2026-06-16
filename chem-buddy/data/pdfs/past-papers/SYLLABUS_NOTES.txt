@@ -8,28 +8,22 @@ SYLLABUS VERSIONS
 -----------------
 • 2023–2025 syllabus (exams 2023, 2024, 2025)
   PDF: cambridge-0620-chemistry-syllabus-2023-2025 (595428)
-  Past papers from 2023–2025 align closely with this specification.
 
 • 2026–2028 syllabus (exams from 2026 onwards)
   PDF: cambridge-0620-chemistry-syllabus-2026-2028 (697205)
-  Some topic emphasis and wording changed — check the syllabus "Changes"
-  section before treating 2025 papers as perfect predictors for 2026 mocks.
+  Use Syllabus check mode in the app to see if a topic is on the current spec.
 
-Papers in this folder (2021–2025)
+Papers in this folder (2018–2025)
 ---------------------------------
-• 2021–2022: pre-2023 syllabus — mostly compatible; a few topics differ.
-• 2023–2025: 2023–2025 syllabus — best match for current 0620 exams.
-• Oct/Nov series: same syllabus year label as the calendar year of the exam.
-• March series (India): included when Cambridge hosts them; not every year.
+• 2018–2022: not in Cambridge static HTML — add PDFs manually if needed.
+• 2023 specimen + 2024 series: auto-downloaded from Cambridge when available.
+• Oct/Nov and March series: add manually from Cambridge past-papers page.
 
-HOW TO USE
-----------
-• Exam-style practice: use question papers, then mark schemes.
-• RAG / chat: the app tags these as doc_type=past_paper with year + session.
-• If a question seems "off syllabus", check which syllabus year you are sitting.
+PAIRING
+-------
+Each question paper should have a matching mark scheme (same year, session, paper number).
+Re-run DOWNLOAD_PAST_PAPERS.bat then BUILD_INDEX.bat after adding papers.
 
 DISCLAIMER
 ----------
-Copyright © Cambridge University Press & Assessment. Papers are reproduced
-for personal study under Cambridge's free past-paper access. Do not
-redistribute PDFs publicly.
+Copyright © Cambridge University Press & Assessment. Personal study only.

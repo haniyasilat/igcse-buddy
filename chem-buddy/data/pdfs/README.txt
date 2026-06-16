@@ -14,7 +14,9 @@ NOT INCLUDED (copyright / subscription):
 
 Subfolders are OK, e.g.:
   data/pdfs/pmt/
-  data/pdfs/past-papers/   (run DOWNLOAD_PAST_PAPERS.bat)
+  data/pdfs/past-papers/   (DOWNLOAD_PAST_PAPERS.bat — Cambridge official)
+  data/pdfs/past-papers/pmt/ (DOWNLOAD_PMT_PAPERS.bat — 2018+ archive)
+  data/pdfs/pmt/topical/   (topical questions — same bat file)
   data/pdfs/my-notes/
 
 Duplicate files? Run DEDUPE_PDFS.bat (preview) then DEDUPE_PDFS_APPLY.bat.

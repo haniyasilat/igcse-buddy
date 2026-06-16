@@ -43,9 +43,7 @@ echo [4/5] Downloading PMT revision PDFs (~60 files, may take 2-5 min)...
 if not exist data\pdfs\pmt mkdir data\pdfs\pmt
 python scripts\download_pmt_notes.py
 if errorlevel 1 (
-    echo.
-    echo Python download failed. Trying PowerShell fallback...
-    powershell -ExecutionPolicy Bypass -File scripts\download_pmt_powershell.ps1
+    echo WARNING: PMT download failed. Check internet and run download_pmt.bat later.
 )
 
 :: 5. Build search index
@@ -60,8 +58,8 @@ if errorlevel 1 (
 echo.
 echo  ============================================
 echo    SETUP COMPLETE!
-echo    Run start.bat to open IGCSE Buddy
-echo    Browser: http://localhost:8501
+echo    Run START_WEB.bat to open IGCSE Buddy
+echo    Browser: http://localhost:8080
 echo  ============================================
 echo.
 pause

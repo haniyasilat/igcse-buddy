@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGCSE Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-texture" aria-hidden="true"></div>
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark">☕</div>
+          <div>
+            <span class="brand-text">IGCSE Buddy</span>
+            <span class="brand-sub">Chemistry revision nook</span>
+          </div>
+        </div>
+        <button type="button" class="btn-new-chat" id="btn-new-chat">
+          <span class="btn-icon">✦</span>
+          New chat
+        </button>
+      </div>
+      <nav class="chat-list" id="chat-list" aria-label="Chat history"></nav>
+      <div class="sidebar-bottom">
+        <div class="insights" id="study-insights">Study insights will appear here.</div>
+        <p class="status-line" id="status-line">Loading…</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="main-texture" aria-hidden="true"></div>
+
+      <div class="messages-wrap">
+        <div class="messages" id="messages">
+          <div class="welcome" id="welcome">
+            <p class="welcome-emoji" aria-hidden="true">📚</p>
+            <h2>Pull up a chair — what are we revising?</h2>
+            <p class="welcome-lead">Past papers, quick quizzes, or marking your answers. Take your time.</p>
+            <div class="suggestions">
+              <button type="button" class="suggestion-card" data-prompt="Give me 5 past paper questions on a topic I choose — I'll tell you the topic after. Include mark schemes.">
+                <span class="suggestion-icon">📝</span>
+                <span class="suggestion-title">Create a quiz</span>
+                <span class="suggestion-desc">You pick the topic</span>
+              </button>
+              <button type="button" class="suggestion-card" data-prompt="Give me 3 questions from real past papers. I'll tell you the topic.">
+                <span class="suggestion-icon">📄</span>
+                <span class="suggestion-title">Past paper practice</span>
+                <span class="suggestion-desc">Real exam questions</span>
+              </button>
+              <button type="button" class="suggestion-card" data-prompt="I want to mark my answer. Question: (paste here) My answer: (paste here)">
+                <span class="suggestion-icon">✎</span>
+                <span class="suggestion-title">Mark my answer</span>
+                <span class="suggestion-desc">Gentle, honest feedback</span>
+              </button>
+              <button type="button" class="suggestion-card" data-prompt="Is this topic on the current 0620 syllabus? I'll tell you which topic.">
+                <span class="suggestion-icon">🍂</span>
+                <span class="suggestion-title">Syllabus check</span>
+                <span class="suggestion-desc">What's on the spec?</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="composer">
+          <select id="model-select" class="composer-model-select" title="For smarter answers, use Quality (gemma2:9b or llama3.1:8b)"></select>
+          <textarea
+            id="prompt-input"
+            rows="1"
+            placeholder="Ask away — no silly questions here…"
+            autocomplete="off"
+          ></textarea>
+          <button type="submit" class="btn-send" id="btn-send" aria-label="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19V5M5 12l7-7 7 7"/>
+            </svg>
+          </button>
+        </form>
+        <p class="model-hint model-hint-inline" id="model-hint"></p>
+        <p class="composer-note">Made for late-night revision · double-check with your teacher</p>
+      </div>
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

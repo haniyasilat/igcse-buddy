@@ -25,7 +25,7 @@ echo Press any key to start (or Ctrl+C to cancel)...
 pause >nul
 
 if not exist .venv\Scripts\python.exe (
-    echo ERROR: Run FIX_AND_START.bat or BUILD_INDEX.bat first.
+    echo ERROR: Run START_WEB.bat or BUILD_INDEX.bat first.
     goto END
 )
 

@@ -52,7 +52,7 @@ def main() -> None:
         print(tb)
         log(f"\nFull log saved to: {LOG_FILE}")
         sys.exit(1)
-    log("\nDone! Now run FIX_AND_START.bat (do NOT refresh old browser tab)")
+    log("\nDone! Now run START_WEB.bat (hard-refresh browser with Ctrl+Shift+R)")
 
 
 if __name__ == "__main__":

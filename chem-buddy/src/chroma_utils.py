@@ -46,6 +46,6 @@ def safe_rmtree(path: Path, retries: int = 6, delay: float = 1.0) -> None:
             if attempt < retries - 1:
                 time.sleep(delay)
     raise PermissionError(
-        f"Cannot delete {path}. Close FIX_AND_START (Ctrl+C), wait 5 seconds, "
+        f"Cannot delete {path}. Close START_WEB (Ctrl+C), wait 5 seconds, "
         "then run BUILD_INDEX.bat again."
     ) from last_error

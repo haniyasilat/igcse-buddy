@@ -48,7 +48,7 @@ def main() -> int:
 
     print()
     if chroma_ok and bm25_ok and len(valid) >= 3:
-        print("RESULT: READY — run FIX_AND_START.bat")
+        print("RESULT: READY — run START_WEB.bat")
         return 0
     if len(valid) == 0:
         print("RESULT: NO PDFs — BUILD_INDEX failed at download step")
